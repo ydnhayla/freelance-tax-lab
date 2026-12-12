@@ -22,6 +22,11 @@ python3 tools/test-site.py    # Playwright 실브라우저 QA(로컬 static)
 python3 tools/make_images.py  # 파비콘·OG 이미지 재생성
 ```
 
+## 검증 (2026-12-12)
+- 계산 엔진 자동 테스트 46개 그룹 통과(경계값·불변식·무작위 1,800 시나리오 포함): `python3 tests/run.py`
+- Playwright 실브라우저 QA 74항목 통과(콘솔 오류 0, 외부 요청 0, 모바일 390px, PNG 저장): `python3 tools/test-site.py`
+- 라이브 검증: 3탭 수치 재현, `rv-verse` 11종, 요약 PNG 954KB 저장
+
 ## 근거
 - 소득세법 제55조(세율), 제47조(근로소득공제), 제59조의2·3, 제122조
 - 소득세법 시행령 제143조(경비율), 국세청 고시 제2026-14호(2025년 귀속 경비율)
