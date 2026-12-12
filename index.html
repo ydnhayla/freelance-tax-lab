@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>if (location.search.indexOf('errcheck=1') > -1) { window.__errs = []; window.addEventListener('error', function (e) { window.__errs.push(String(e.message)); }); window.addEventListener('unhandledrejection', function (e) { window.__errs.push(String(e.reason)); }); }</script>
+<title>N잡·프리랜서 3.3% 환급 &amp; 종소세 계산소 | 3.3% 원천징수 환급·부업 종소세·건보료 — Freelance Tax Lab</title>
+<meta name="description" content="3.3% 원천징수된 프리랜서·N잡러의 예상 환급액과 추가납부액을 단순경비율·기준경비율·인적공제로 계산합니다. 직장인 부업 합산 종합소득세와 지역가입자 건강보험료 변동까지 한 화면에서. 회원가입·광고 없이 무료, 입력값은 서버로 전송되지 않습니다.">
+<link rel="canonical" href="https://ydnhayla.github.io/freelance-tax-lab/">
+<meta name="theme-color" content="#a83f2c">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="N잡·프리랜서 3.3% 환급 &amp; 종소세 계산소">
+<meta property="og:title" content="3.3% 떼인 돈, 5월에 얼마 돌아올까 — 프리랜서 환급·종소세 3분 계산">
+<meta property="og:description" content="수입과 업종만 넣으면 필요경비·소득공제·세액공제를 거쳐 환급액이 나옵니다. 직장인 부업 합산 세금과 지역가입자 건보료 변동도 함께 계산합니다.">
+<meta property="og:url" content="https://ydnhayla.github.io/freelance-tax-lab/">
+<meta property="og:image" content="https://ydnhayla.github.io/freelance-tax-lab/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="assets/css/style.css?v=1">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://ydnhayla.github.io/freelance-tax-lab/#app",
+      "name": "N잡·프리랜서 3.3% 환급 & 종소세 계산소",
+      "alternateName": "Freelance Tax Lab",
+      "url": "https://ydnhayla.github.io/freelance-tax-lab/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "ko",
+      "description": "3.3% 원천징수 프리랜서·N잡러의 예상 환급액을 단순경비율·기준경비율·인적공제로 계산하고, 직장인 부업 합산 종합소득세와 지역가입자 건강보험료 변동을 확인하는 무료 도구.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "featureList": ["3.3% 원천징수 환급·추가납부", "단순경비율·기준경비율·장부 경비", "직장인 부업 합산 종소세", "지역가입자 건보료 변동", "결과 카드 PNG 저장"]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ydnhayla.github.io/freelance-tax-lab/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "3.3% 떼인 돈은 5월에 다 돌려받나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. 3.3%는 수입 전체에 매겨진 원천징수이고, 실제 세금은 필요경비와 소득공제를 뺀 과세표준에 누진세율로 계산합니다. 소득이 작고 공제가 많으면 환급이지만, 수입이 커지면 오히려 추가로 낼 수 있습니다. 이 도구는 두 금액을 나란히 보여 줍니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "단순경비율과 기준경비율 중 무엇을 골라야 하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "직전연도 수입금액이 업종별 기준(서비스업 2,400만원, 정보통신업 3,600만원, 도소매업 6,000만원)보다 적으면 단순경비율을 쓸 수 있습니다. 그보다 많거나 장부를 기장했다면 기준경비율 또는 실제 경비로 신고합니다. 정확한 판단은 국세청 기장의무 안내와 세무 전문가 확인이 필요합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "직장인인데 부업 수입이 있으면 세금을 또 내나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "근로소득과 사업소득은 합산해 다음 해 5월에 종합소득세로 신고합니다. 부업에서 3.3%를 뗐더라도 합산 세율이 더 높으면 차액을 추가로 냅니다. 이 도구는 근로소득만 있을 때와 합산했을 때의 결정세액 차이를 보여 줍니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "프리랜서도 건강보험료가 오르나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "지역가입자는 소득이 늘면 소득분 보험료가 오릅니다. 2026년 건강보험료율 7.19%와 장기요양보험료율 0.9448%를 적용해 소득분만 간이로 계산합니다. 실제 고지액은 재산분, 정산 시점, 경감과 상·하한에 따라 달라집니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "입력한 정보는 어디에 저장되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "이 브라우저의 저장 공간(localStorage)에만 저장되고 서버로 전송되지 않습니다. 광고·추적 스크립트도 넣지 않았습니다. 초기화 버튼으로 언제든 지울 수 있습니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#calc">계산기로 바로 가기</a>
+
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="logo" href="index.html"><span class="mark" aria-hidden="true">3.3</span><span>N잡·프리랜서 종소세 계산소</span></a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="#calc" aria-current="page">계산기</a>
+      <a href="guide.html">계산 기준</a>
+      <a href="#faq">자주 묻는 질문</a>
+      <a href="about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="wrap hero">
+    <p class="eyebrow"><span class="diamond" aria-hidden="true"></span>FREELANCE TAX LAB</p>
+    <h1>3.3% 떼인 돈,<br><span class="accent">5월에 얼마</span> 돌아올까</h1>
+    <p class="lead">수입과 업종만 넣으면 <b>필요경비 → 소득공제 → 세액공제</b>를 차례로 거쳐 <b>환급액 또는 추가납부액</b>이 나옵니다. 직장인 부업 합산 세금과 지역가입자 건강보험료 변동까지 같은 화면에서 확인하세요.</p>
+    <div class="chips">
+      <span class="chip"><b>3</b> 가지 계산기</span>
+      <span class="chip"><b>0</b> 원 · 회원가입 없음</span>
+      <span class="chip"><b>0</b> 건 서버 전송</span>
+      <span class="chip">2025년 귀속 기준</span>
+    </div>
+    <p class="disclaimer"><strong>참고용 시뮬레이션입니다.</strong> 세법·경비율·보험료율은 매년 바뀌고, 실제 신고는 소득 종류·공제 증빙·주소지에 따라 달라집니다. 이 도구는 세무·법률 자문이 아니며, 신고 전에 국세청 홈택스와 세무 전문가 확인을 권합니다.</p>
+  </section>
+
+  <section class="wrap calc" id="calc">
+    <div class="tabs" role="tablist" aria-label="계산기 선택">
+      <button class="tab is-on" role="tab" id="tab-1" aria-selected="true" aria-controls="panel-1" data-tab="1">
+        <span class="tab__no">①</span><span class="tab__name">3.3% 환급</span><span class="tab__sub">프리랜서·N잡러</span>
+      </button>
+      <button class="tab" role="tab" id="tab-2" aria-selected="false" aria-controls="panel-2" data-tab="2" tabindex="-1">
+        <span class="tab__no">②</span><span class="tab__name">부업 합산</span><span class="tab__sub">직장인 + 부업</span>
+      </button>
+      <button class="tab" role="tab" id="tab-3" aria-selected="false" aria-controls="panel-3" data-tab="3" tabindex="-1">
+        <span class="tab__no">③</span><span class="tab__name">건보료 변동</span><span class="tab__sub">지역가입자</span>
+      </button>
+    </div>
+
+    <!-- ================= ① 3.3% 환급 ================= -->
+    <section class="panel" id="panel-1" role="tabpanel" aria-labelledby="tab-1" tabindex="0">
+      <div class="calc-grid">
+        <form class="card" id="form-1" novalidate>
+          <h2>지난해 수입과 공제를 넣어 주세요</h2>
+          <p class="hint">3.3%는 원천징수액이고, 실제 세금은 경비와 공제를 뺀 과세표준으로 계산합니다. 모르는 항목은 비워 두어도 됩니다.</p>
+
+          <h3><span class="step-no">1</span>수입과 업종</h3>
+          <div class="field">
+            <label for="f-revenue">연간 수입금액 <span class="tag">세전</span></label>
+            <div class="unit-row"><input type="text" class="money has-unit" id="f-revenue" inputmode="numeric" placeholder="예: 30,000,000"><span class="unit">원</span></div>
+            <span class="sub">부가세를 뺀 공급가액 기준입니다. 3.3%가 빠지기 전 금액을 넣으세요.</span>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label for="f-mode">경비 계산 방식</label>
+              <select id="f-mode">
+                <option value="simple">단순경비율</option>
+                <option value="standard">기준경비율</option>
+                <option value="book">장부(실제 경비)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-code">업종</label>
+              <select id="f-code"></select>
+              <span class="sub" id="f-gate">직전연도 수입이 기준보다 적으면 단순경비율 대상입니다.</span>
+            </div>
+          </div>
+          <div class="field" id="wrap-main" hidden>
+            <label for="f-main" id="lbl-main">주요경비 <span class="tag">증빙 있는 비용</span></label>
+            <div class="unit-row"><input type="text" class="money has-unit" id="f-main" inputmode="numeric" placeholder="예: 0"><span class="unit">원</span></div>
+            <span class="sub" id="sub-main">매입비용·임차료·인건비처럼 증빙이 남는 비용입니다.</span>
+          </div>
+          <div class="row2" id="wrap-rate" hidden>
+            <div class="field">
+              <label for="f-rate">경비율 <span class="tag" id="lbl-rate">단순경비율</span></label>
+              <div class="unit-row"><input type="text" class="money has-unit" id="f-rate" inputmode="decimal" placeholder="예: 70" maxlength="5"><span class="unit">%</span></div>
+            </div>
+            <div class="field" id="wrap-extra">
+              <label for="f-extra">초과율 <span class="tag">4,000만원 초과분</span></label>
+              <div class="unit-row"><input type="text" class="money has-unit" id="f-extra" inputmode="decimal" placeholder="예: 0" maxlength="5"><span class="unit">%</span></div>
+            </div>
+          </div>
+
+          <h3><span class="step-no">2</span>소득공제</h3>
+          <div class="row3">
+            <div class="field">
+              <label for="f-dependents">부양가족 <span class="tag">본인 제외</span></label>
+              <div class="unit-row"><input type="text" class="money has-unit" id="f-dependents" inputmode="numeric" placeholder="예: 0" maxlength="2"><span class="unit">명</span></div>
+            </div>
+            <div class="field">
+              <label for="f-elderly">경로우대 <span class="tag">70세 이상</span></label>
+              <div class="unit-row"><input type="text" class="money has-unit" id="f-elderly" inputmode="numeric" placeholder="예: 0" maxlength="2"><span class="unit">명</span></div>
+            </div>
+            <div class="field">
+              <label for="f-disabled">장애인</label>
+              <div class="unit-row"><input type="text" class="money has-unit" id="f-disabled" inputmode="numeric" placeholder="예: 0" maxlength="2"><span class="unit">명</span></div>
+            </div>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label for="f-pension">국민연금 <span class="tag">본인 부담</span></label>
+              <div class="unit-row"><input type="text" class="money has-unit" id="f-pension" inputmode="numeric" placeholder="예: 0"><span class="unit">원</span></div>
+              <span class="sub">지역가입자로 낸 연간 보험료</span>
+            </div>
+            <div class="field">
+              <label for="f-health">건강보험료 <span class="tag">작년 납부액</span></label>
+              <div class="unit-row"><input type="text" class="money has-unit" id="f-health" inputmode="numeric" placeholder="예: 0"><span class="unit">원</span></div>
+              <span class="sub">전년도 소득으로 부과된 금액</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-yellow">노란우산공제 <span class="tag">연 최대 500만원</span></label>
+            <div class="unit-row"><input type="text" class="money has-unit" id="f-yellow" inputmode="numeric" placeholder="예: 0"><span class="unit">원</span></div>
+          </div>
+
+          <h3><span class="step-no">3</span>세액공제</h3>
+          <div class="row2">
+            <div class="field">
+              <label for="f-pension-save">연금저축·IRP 납입액</label>
+              <div class="unit-row"><input type="text" class="money has-unit" id="f-pension-save" inputmode="numeric" placeholder="예: 0"><span class="unit">원</span></div>
+              <span class="sub">합산 900만원까지 공제</span>
+            </div>
+            <div class="field">
+              <label for="f-children">자녀 수 <span class="tag">8세 이상</span></label>
+              <div class="unit-row"><input type="text" class="money has-unit" id="f-children" inputmode="numeric" placeholder="예: 0" maxlength="2"><span class="unit">명</span></div>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="btn btn-ghost" type="button" id="demo-1">예시로 채우기</button>
+            <button class="btn btn-ghost" type="button" id="reset-1">초기화</button>
+            <button class="btn btn-ghost" type="button" id="print-1">인쇄·PDF</button>
+          </div>
+        </form>
+
+        <div class="stack">
+          <div class="card result" id="r1" aria-live="polite">
+            <div class="res-head"><p class="res-label">3.3% 원천징수 정산</p><span class="res-tag" id="r1-tag">대기 중</span></div>
+            <p class="res-big" id="r1-big" style="font-size:26px;color:var(--ink-2)">수입을 넣으면 계산이 시작됩니다</p>
+            <p class="res-sub" id="r1-sub"></p>
+            <div class="kv" id="r1-kv"></div>
+            <div class="chart" id="r1-chart" hidden></div>
+            <ul class="advice" id="r1-notes"></ul>
+            <details class="bd" id="r1-detail-wrap" hidden>
+              <summary>계산 과정 펼치기</summary>
+              <div class="table-wrap">
+                <table class="tbl" id="r1-detail"><tbody></tbody></table>
+              </div>
+            </details>
+            <div class="card-actions" id="r1-actions" hidden>
+              <button class="btn btn-ghost btn-sm" type="button" id="copy-1">결과 복사</button>
+              <button class="btn btn-primary btn-sm" type="button" id="card-1">요약 카드 PNG</button>
+            </div>
+            <canvas id="canvas-1" width="1080" height="1350" aria-hidden="true" style="display:none"></canvas>
+          </div>
+          <p class="fineprint">계산은 2025년 귀속 종합소득세 기준입니다. 실제 신고액은 소득 종류, 공제 증빙, 가산세에 따라 달라집니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ② 부업 합산 ================= -->
+    <section class="panel" id="panel-2" role="tabpanel" aria-labelledby="tab-2" tabindex="0" hidden>
+      <div class="calc-grid">
+        <form class="card" id="form-2" novalidate>
+          <h2>직장인 + 부업, 합치면 얼마일까</h2>
+          <p class="hint">근로소득은 연말정산으로 정산된 것으로 보고, 5월에 합산 신고할 때 늘어나는 세금을 계산합니다.</p>
+
+          <h3><span class="step-no">1</span>근로소득</h3>
+          <div class="field">
+            <label for="f2-salary">연간 총급여 <span class="tag">세전</span></label>
+            <div class="unit-row"><input type="text" class="money has-unit" id="f2-salary" inputmode="numeric" placeholder="예: 50,000,000"><span class="unit">원</span></div>
+          </div>
+          <div class="field">
+            <label for="f2-insurance">4대보험료 <span class="tag">근로자 부담</span></label>
+            <div class="unit-row"><input type="text" class="money has-unit" id="f2-insurance" inputmode="numeric" placeholder="예: 4,735,000"><span class="unit">원</span></div>
+            <span class="sub">비우면 총급여의 9.47%로 잡습니다(2026년 요율 기준).</span>
+          </div>
+
+          <h3><span class="step-no">2</span>부업(사업소득)</h3>
+          <div class="field">
+            <label for="f2-revenue">부업 수입금액 <span class="tag">3.3% 떼기 전</span></label>
+            <div class="unit-row"><input type="text" class="money has-unit" id="f2-revenue" inputmode="numeric" placeholder="예: 20,000,000"><span class="unit">원</span></div>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label for="f2-mode">경비 계산</label>
+              <select id="f2-mode">
+                <option value="simple">단순경비율</option>
+                <option value="standard">기준경비율</option>
+                <option value="book">장부(실제 경비)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f2-code">부업 업종</label>
+              <select id="f2-code"></select>
+            </div>
+          </div>
+          <div class="field" id="wrap2-main" hidden>
+            <label for="f2-main">주요경비·실제 경비</label>
+            <div class="unit-row"><input type="text" class="money has-unit" id="f2-main" inputmode="numeric" placeholder="예: 0"><span class="unit">원</span></div>
+          </div>
+
+          <h3><span class="step-no">3</span>공제</h3>
+          <div class="row2">
+            <div class="field">
+              <label for="f2-dependents">부양가족 <span class="tag">본인 제외</span></label>
+              <div class="unit-row"><input type="text" class="money has-unit" id="f2-dependents" inputmode="numeric" placeholder="예: 0" maxlength="2"><span class="unit">명</span></div>
+            </div>
+            <div class="field">
+              <label for="f2-children">자녀 수 <span class="tag">8세 이상</span></label>
+              <div class="unit-row"><input type="text" class="money has-unit" id="f2-children" inputmode="numeric" placeholder="예: 0" maxlength="2"><span class="unit">명</span></div>
+            </div>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label for="f2-pension">국민연금 <span class="tag">부업분</span></label>
+              <div class="unit-row"><input type="text" class="money has-unit" id="f2-pension" inputmode="numeric" placeholder="예: 0"><span class="unit">원</span></div>
+            </div>
+            <div class="field">
+              <label for="f2-pension-save">연금저축·IRP 납입액</label>
+              <div class="unit-row"><input type="text" class="money has-unit" id="f2-pension-save" inputmode="numeric" placeholder="예: 0"><span class="unit">원</span></div>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="btn btn-ghost" type="button" id="demo-2">예시로 채우기</button>
+            <button class="btn btn-ghost" type="button" id="reset-2">초기화</button>
+            <button class="btn btn-ghost" type="button" id="print-2">인쇄·PDF</button>
+          </div>
+        </form>
+
+        <div class="stack">
+          <div class="card result" id="r2" aria-live="polite">
+            <div class="res-head"><p class="res-label">5월 합산 신고</p><span class="res-tag" id="r2-tag">대기 중</span></div>
+            <p class="res-big" id="r2-big" style="font-size:26px;color:var(--ink-2)">급여와 부업 수입을 넣어 주세요</p>
+            <p class="res-sub" id="r2-sub"></p>
+            <div class="kv" id="r2-kv"></div>
+            <div class="chart" id="r2-chart" hidden></div>
+            <ul class="advice" id="r2-notes"></ul>
+            <details class="bd" id="r2-detail-wrap" hidden>
+              <summary>근로만 vs 합산 비교</summary>
+              <div class="table-wrap">
+                <table class="tbl" id="r2-detail"><thead></thead><tbody></tbody></table>
+              </div>
+            </details>
+            <div class="card-actions" id="r2-actions" hidden>
+              <button class="btn btn-ghost btn-sm" type="button" id="copy-2">결과 복사</button>
+              <button class="btn btn-primary btn-sm" type="button" id="card-2">요약 카드 PNG</button>
+            </div>
+            <canvas id="canvas-2" width="1080" height="1350" aria-hidden="true" style="display:none"></canvas>
+          </div>
+          <p class="fineprint">근로소득은 연말정산이 끝난 상태로 가정합니다. 실제로는 근로소득세액공제 재계산과 보험료 정산이 함께 일어납니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ③ 건보료 변동 ================= -->
+    <section class="panel" id="panel-3" role="tabpanel" aria-labelledby="tab-3" tabindex="0" hidden>
+      <div class="calc-grid">
+        <form class="card" id="form-3" novalidate>
+          <h2>소득이 늘면 건보료는 얼마나 오를까</h2>
+          <p class="hint">지역가입자 소득분 보험료만 간이로 계산합니다. 재산분과 정산·경감은 반영하지 않습니다.</p>
+
+          <h3><span class="step-no">1</span>소득</h3>
+          <div class="field">
+            <label for="f3-income">올해 예상 소득 <span class="tag">연</span></label>
+            <div class="unit-row"><input type="text" class="money has-unit" id="f3-income" inputmode="numeric" placeholder="예: 30,000,000"><span class="unit">원</span></div>
+            <span class="sub">사업소득금액(경비를 뺀 금액) 기준입니다.</span>
+          </div>
+          <div class="field">
+            <label for="f3-prev">비교할 지난 소득 <span class="tag">연</span></label>
+            <div class="unit-row"><input type="text" class="money has-unit" id="f3-prev" inputmode="numeric" placeholder="예: 12,000,000"><span class="unit">원</span></div>
+            <span class="sub">건강보험료가 반영된 전년도 소득</span>
+          </div>
+
+          <div class="actions">
+            <button class="btn btn-ghost" type="button" id="demo-3">예시로 채우기</button>
+            <button class="btn btn-ghost" type="button" id="reset-3">초기화</button>
+            <button class="btn btn-ghost" type="button" id="print-3">인쇄·PDF</button>
+          </div>
+        </form>
+
+        <div class="stack">
+          <div class="card result" id="r3" aria-live="polite">
+            <div class="res-head"><p class="res-label">지역가입자 건강보험료</p><span class="res-tag" id="r3-tag">대기 중</span></div>
+            <p class="res-big" id="r3-big" style="font-size:26px;color:var(--ink-2)">소득을 넣으면 계산됩니다</p>
+            <p class="res-sub" id="r3-sub"></p>
+            <div class="kv" id="r3-kv"></div>
+            <div class="table-wrap" id="r3-table-wrap" hidden>
+              <table class="tbl" id="r3-table">
+                <caption>연 소득별 월 보험료(소득분+장기요양, 재산분 제외)</caption>
+                <thead><tr><th>연 소득</th><th>건강보험료</th><th>장기요양</th><th>월 합계</th><th>연 합계</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <ul class="advice" id="r3-notes"></ul>
+            <div class="card-actions" id="r3-actions" hidden>
+              <button class="btn btn-ghost btn-sm" type="button" id="copy-3">결과 복사</button>
+              <button class="btn btn-primary btn-sm" type="button" id="card-3">요약 카드 PNG</button>
+            </div>
+            <canvas id="canvas-3" width="1080" height="1350" aria-hidden="true" style="display:none"></canvas>
+          </div>
+          <p class="fineprint">2026년 건강보험료율 7.19%, 장기요양보험료율 0.9448% 적용. 실제 고지액은 공단 모의계산과 고지서로 확인하세요.</p>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <section class="wrap section" id="how">
+    <h2 class="sect-title">계산이 흘러가는 순서</h2>
+    <div class="flow">
+      <div class="flow-step"><span>1</span><b>수입 − 필요경비</b><p>단순·기준경비율 또는 장부 경비를 뺀 사업소득금액</p></div>
+      <div class="flow-step"><span>2</span><b>− 소득공제</b><p>인적공제, 국민연금·건강보험료, 노란우산공제</p></div>
+      <div class="flow-step"><span>3</span><b>× 기본세율</b><p>6~45% 초과누진세율로 산출세액 계산</p></div>
+      <div class="flow-step"><span>4</span><b>− 세액공제</b><p>표준·연금계좌·자녀세액공제</p></div>
+      <div class="flow-step"><span>5</span><b>− 기납부 3.3%</b><p>남으면 환급, 모자라면 추가납부</p></div>
+    </div>
+    <p class="lead" style="margin-top:18px"><a href="guide.html">계산 기준과 2025년 귀속 세율표·경비율표 전체 보기 →</a></p>
+  </section>
+
+  <section class="wrap section" id="faq">
+    <h2 class="sect-title">자주 묻는 질문</h2>
+    <div class="faq">
+    <details class="qa"><summary>3.3% 떼인 돈은 5월에 다 돌려받나요?</summary><div class="a"><p>아닙니다. 3.3%는 수입 전체에 매겨진 원천징수이고, 실제 세금은 필요경비와 소득공제를 뺀 과세표준에 누진세율로 계산합니다. 소득이 작고 공제가 많으면 환급이지만, 수입이 커지면 오히려 추가로 낼 수 있습니다.</p></div></details>
+    <details class="qa"><summary>단순경비율과 기준경비율 중 무엇을 골라야 하나요?</summary><div class="a"><p>직전연도 수입금액이 업종별 기준(서비스업 2,400만원, 정보통신업 3,600만원, 도소매업 6,000만원)보다 적으면 단순경비율을 쓸 수 있습니다. 그보다 많거나 장부를 기장했다면 기준경비율 또는 실제 경비로 신고합니다. 판단이 어려우면 국세청 기장의무 안내를 확인하세요.</p></div></details>
+    <details class="qa"><summary>직장인인데 부업 수입이 있으면 세금을 또 내나요?</summary><div class="a"><p>근로소득과 사업소득은 합산해 다음 해 5월에 종합소득세로 신고합니다. 부업에서 3.3%를 뗐더라도 합산 세율이 더 높으면 차액을 추가로 냅니다.</p></div></details>
+    <details class="qa"><summary>프리랜서도 건강보험료가 오르나요?</summary><div class="a"><p>지역가입자는 소득이 늘면 소득분 보험료가 오릅니다. 2026년 기준 건강보험료율 7.19%, 장기요양보험료율 0.9448%로 소득분만 계산했습니다. 재산분과 정산 시점은 반영하지 않았습니다.</p></div></details>
+    <details class="qa"><summary>입력한 정보는 어디에 저장되나요?</summary><div class="a"><p>이 브라우저의 저장 공간에만 저장되고 서버로 전송되지 않습니다. 광고·추적 스크립트도 넣지 않았습니다. 초기화 버튼으로 언제든 지울 수 있습니다.</p></div></details>
+    </div>
+  </section>
+
+  <section class="rv-verse" aria-labelledby="verse-title">
+    <div class="rv-verse__card">
+      <p class="rv-verse__eyebrow"><i aria-hidden="true"></i>리차드 실무 &amp; K-헤리티지 유니버스</p>
+      <h2 class="rv-verse__title" id="verse-title">함께 쓰는 무료 도구 11종</h2>
+      <p class="rv-verse__desc">회사에서 바로 쓰는 무료 도구 11종을 직접 만들었습니다. 서버로 보내는 값 없이 브라우저 안에서만 동작하고, 광고·추적 스크립트를 넣지 않았습니다.</p>
+      <ul class="rv-verse__grid">
+        <li><a href="https://ydnhayla.github.io/paycheck-lab/" rel="noopener noreferrer" target="_blank"><strong><span>월급계산소</span></strong><span>실수령액·퇴직금·연차 계산</span></a></li>
+        <li><a href="https://ydnhayla.github.io/cancel-guide/" rel="noopener noreferrer" target="_blank"><strong><span>해지바로</span></strong><span>구독 15종 공식 해지 링크</span></a></li>
+        <li><a href="https://ydnhayla.github.io/polite-no/" rel="noopener noreferrer" target="_blank"><strong><span>거절의 품격</span></strong><span>상황별 정중한 거절 멘트</span></a></li>
+        <li><a href="https://ydnhayla.github.io/pw-studio/" rel="noopener noreferrer" target="_blank"><strong><span>비밀번호 스튜디오</span></strong><span>사이트 규칙에 맞는 비밀번호</span></a></li>
+        <li><a href="https://ydnhayla.github.io/naming-rule/" rel="noopener noreferrer" target="_blank"><strong><span>파일명 규칙소</span></strong><span>팀 표준 파일명·폴더 규칙</span></a></li>
+        <li><a href="https://ydnhayla.github.io/dday-keeper/" rel="noopener noreferrer" target="_blank"><strong><span>만료일 지킴이</span></strong><span>기프티콘·쿠폰 D-Day 관리</span></a></li>
+        <li><a href="https://ydnhayla.github.io/exit-benefit-lab/" rel="noopener noreferrer" target="_blank"><strong><span>퇴직·실업급여 계산소</span></strong><span>퇴직금·실업급여·연차수당</span></a></li>
+        <li><a href="https://ydnhayla.github.io/year-end-tax-lab/" rel="noopener noreferrer" target="_blank"><strong><span>연말정산 미리계산소</span></strong><span>환급액·공제 한도·12월 절세</span></a></li>
+        <li><a href="https://ydnhayla.github.io/sub-audit-lab/" rel="noopener noreferrer" target="_blank"><strong><span>고정비·구독 누수 진단소</span></strong><span>새는 구독료 진단·해지 절약</span></a></li>
+        <li><a href="https://ydnhayla.github.io/loan-jeonse-lab/" rel="noopener noreferrer" target="_blank"><strong><span>전월세·대출 갈아타기 계산소</span></strong><span>전세 vs 월세·갈아타기 손익</span></a></li>
+        <li><a href="https://ydnhayla.github.io/freelance-tax-lab/" rel="noopener noreferrer" target="_blank"><strong><span>N잡·프리랜서 종소세 계산소</span><em class="rv-verse__now">여기</em></strong><span>3.3% 환급·부업 합산·건보료</span></a></li>
+      </ul>
+      <p class="rv-verse__more"><a href="https://richard-automation.blogspot.com/" rel="noopener noreferrer" target="_blank">리차드의 업무 자동화 실전 노트</a> · <a href="https://ydnhayla.gumroad.com/" rel="noopener noreferrer" target="_blank">Gumroad 자료실</a> · <a href="https://ydnhayla.itch.io/" rel="noopener noreferrer" target="_blank">itch.io 게임·에셋</a></p>
+      <p class="rv-verse__note">모든 도구는 무료이며 회원가입이 없습니다. 입력값은 브라우저에서만 계산되고 어디에도 저장·전송되지 않습니다.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-in">
+    <div>
+      <p class="footer-note"><strong>N잡·프리랜서 3.3% 환급 &amp; 종소세 계산소</strong> · 2025년 귀속 세법·2026년 보험료율 기준의 참고용 시뮬레이션입니다. 세무·법률 자문이 아니며 실제 신고 결과와 다를 수 있습니다.</p>
+      <p class="footer-note">근거: 소득세법 제55조·제47조, 소득세법 시행령 제143조, 국세청 고시 제2026-14호(2025년 귀속 경비율), 국민건강보험공단 2026년 보험료율 안내.</p>
+    </div>
+    <nav class="footer-links" aria-label="바닥글 메뉴">
+      <a href="guide.html">계산 기준</a>
+      <a href="about.html">소개</a>
+      <a href="privacy.html">개인정보</a>
+      <a href="https://richard-automation.blogspot.com/" rel="noopener" target="_blank">블로그</a>
+    </nav>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="assets/js/calc.js?v=1"></script>
+<script src="assets/js/app.js?v=1"></script>
+</body>
+</html>
